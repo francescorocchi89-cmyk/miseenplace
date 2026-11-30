@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mise en Place</title>
+<meta name="theme-color" content="#3f5e4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mise en Place">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;background:#3f5e4a;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f7f3ea;
+    padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  #off{display:none;position:fixed;inset:0;color:#f7f3ea;font:16px system-ui,sans-serif;text-align:center;padding:40% 24px 0}
+  #off button{margin-top:18px;padding:10px 18px;border:0;border-radius:8px;background:#f7f3ea;color:#3f5e4a;font-weight:600}
+</style>
+</head>
+<body>
+<!--
+  UNICA COSA DA MODIFICARE: incolla qui sotto, tra gli apici, l'indirizzo dell'app
+  (Apps Script → Esegui il deployment → Gestisci deployment → URL che finisce con /exec).
+-->
+<script>const APP_URL='https://script.google.com/macros/s/AKfycbxQAEcC3SJSM7rv8F7U3Em1LwJMA4K9bGD7nWUsoRcFFf-QgX3BbsF1agfBMjKIR1Ih/exec';</script>
+<iframe id="app" title="Mise en Place" allow="camera; clipboard-read; clipboard-write" allowfullscreen></iframe>
+<div id="off"><b>Nessuna connessione</b><br>Mise en Place ha bisogno di internet per leggere e salvare i dati.<br><button onclick="location.reload()">Riprova</button></div>
+<script>
+  if(navigator.onLine===false){document.getElementById('off').style.display='block';}
+  else{document.getElementById('app').src=APP_URL;}
+  window.addEventListener('online',()=>location.reload());
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

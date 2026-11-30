@@ -1,0 +1,17 @@
+{
+  "name": "Mise en Place – una applicazione di OeR",
+  "short_name": "Mise en Place",
+  "description": "Gestionale di Ora et Ristora: proposte, ricette, magazzino ed eventi",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#3f5e4a",
+  "theme_color": "#3f5e4a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
